@@ -97,7 +97,7 @@ function Footer() {
              <h4 className="text-white font-bold text-lg mb-6 relative inline-block after:content-[''] after:absolute after:-bottom-3 after:right-0 after:w-1/2 after:h-0.5 after:bg-primary pb-1">تواصل معنا</h4>
              <ul className="space-y-5 text-sm mt-4">
                <li>
-                 <a href="https://wa.me/966500708427" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
+                 <a href="https://wa.me/966500708427" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
                    <Phone className="w-5 h-5 text-primary" />
                    <span dir="ltr">0500708427</span>
                  </a>
