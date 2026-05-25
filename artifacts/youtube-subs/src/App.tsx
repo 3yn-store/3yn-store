@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import { 
-  Search, ShoppingCart, Bell, PlaySquare, Shield, Clock, Zap, Phone, Mail, Send, CheckCircle2, Youtube
+  Search, Bell, PlaySquare, Shield, Clock, Zap, Phone, Mail, Send, CheckCircle2, Youtube
 } from "lucide-react";
 import { SiVisa, SiMastercard, SiApplepay } from "react-icons/si";
 
@@ -74,7 +74,6 @@ function Home() {
               <a href="#" className="hover:text-primary transition-colors text-muted-foreground hover:text-primary">الرئيسية</a>
               <a href="#products" className="text-primary font-bold transition-colors">يوتيوب بريميوم</a>
               <a href="#order" className="hover:text-primary transition-colors text-muted-foreground hover:text-primary">إتمام الطلب</a>
-              <a href="#" className="hover:text-primary transition-colors text-muted-foreground hover:text-primary">السلة</a>
               <a href="#" className="hover:text-primary transition-colors text-muted-foreground hover:text-primary">حسابي</a>
            </div>
 
@@ -82,12 +81,6 @@ function Home() {
               <button className="text-foreground hover:text-primary transition-colors" data-testid="button-search">
                 <Search className="w-5 h-5 text-muted-foreground" />
               </button>
-              <div className="relative">
-                <button className="text-foreground hover:text-primary transition-colors" data-testid="button-cart">
-                  <ShoppingCart className="w-5 h-5 text-muted-foreground" />
-                </button>
-                <span className="absolute -top-2 -right-2 bg-primary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
-              </div>
            </div>
          </div>
       </nav>
@@ -186,9 +179,8 @@ function Home() {
                       <div className="flex justify-between items-end mb-6">
                         <span className="text-3xl font-black text-primary">{p.price} <span className="text-sm font-bold text-primary/70">ريال</span></span>
                       </div>
-                      <Button className="w-full h-12 rounded-xl text-md font-bold shadow-md shadow-primary/10 hover:shadow-lg hover:-translate-y-0.5 transition-all group-hover:bg-primary/90" data-testid={`button-add-to-cart-${p.id}`}>
-                        <ShoppingCart className="w-5 h-5 ml-2" />
-                        أضف للسلة
+                      <Button className="w-full h-12 rounded-xl text-md font-bold shadow-md shadow-primary/10 hover:shadow-lg hover:-translate-y-0.5 transition-all group-hover:bg-primary/90" onClick={() => document.getElementById('order')?.scrollIntoView({ behavior: 'smooth' })} data-testid={`button-order-${p.id}`}>
+                        اطلب الآن
                       </Button>
                     </CardContent>
                   </Card>
