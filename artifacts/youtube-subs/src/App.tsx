@@ -159,7 +159,7 @@ function ProductDetail() {
             <Youtube className="w-28 h-28 mb-4 relative z-10" fill="white" style={{filter: "drop-shadow(0 0 30px rgba(255,0,128,0.8)) drop-shadow(0 0 60px rgba(121,40,202,0.5))"}} />
             <span className="text-white font-black text-3xl tracking-tight relative z-10" style={{textShadow: "0 0 30px rgba(255,0,128,0.9), 0 2px 8px rgba(0,0,0,0.5)"}}>يوتيوب بريميوم</span>
             <Badge className="absolute bottom-6 right-6 bg-white text-red-700 hover:bg-white/90 font-bold text-lg px-4 py-1">
-              16.00 ر.س
+              <span className="line-through opacity-60 ml-1">29</span> 4 ر.س
             </Badge>
           </motion.div>
 
@@ -179,8 +179,9 @@ function ProductDetail() {
               </div>
             </div>
             
-            <div className="text-4xl font-black text-primary border-y py-4" style={{borderColor: "rgba(255,0,128,0.2)"}}>
-              16.00 <span className="text-xl font-bold text-primary/70">ر.س</span>
+            <div className="border-y py-4 flex items-baseline gap-3" style={{borderColor: "rgba(255,0,128,0.2)"}}>
+              <span className="text-4xl font-black text-primary">4 <span className="text-xl font-bold text-primary/70">ر.س</span></span>
+              <span className="text-xl font-bold text-zinc-500 line-through">29 ر.س</span>
             </div>
             
             <Button onClick={handlePay} className="w-full h-14 text-lg font-bold rounded-xl transition-all hover:-translate-y-0.5" style={{boxShadow: "0 0 20px rgba(255,0,128,0.4)"}} data-testid="button-pay-now">
@@ -420,7 +421,7 @@ function Home() {
 
             <div className="flex justify-center">
               {[
-                { id: 1, title: "اشتراك يوتيوب بريميوم | شهر", price: "16.00" }
+                { id: 1, title: "اشتراك يوتيوب بريميوم | شهر", price: "4.00", oldPrice: "29.00" }
               ].map((p, i) => (
                 <motion.div
                   key={p.id}
@@ -455,7 +456,8 @@ function Home() {
                     </div>
                     <CardContent className="p-6 flex flex-col relative z-10 bg-transparent">
                       <h3 className="font-bold text-lg mb-6 text-foreground h-14 leading-tight">{p.title}</h3>
-                      <div className="flex justify-between items-end">
+                      <div className="flex flex-col gap-1">
+                        <span className="text-zinc-500 text-sm line-through">{p.oldPrice} ر.س</span>
                         <span className="text-3xl font-black text-primary">{p.price} <span className="text-sm font-bold text-primary/70">ر.س</span></span>
                       </div>
                     </CardContent>
@@ -555,7 +557,7 @@ function Home() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent dir="rtl" style={{background: "rgba(18,18,32,0.95)", border: "1px solid rgba(255,0,128,0.2)"}}>
-                              <SelectItem value="شهر" className="text-white hover:bg-primary/20 focus:bg-primary/20">اشتراك يوتيوب بريميوم | شهر (16.00 ر.س)</SelectItem>
+                              <SelectItem value="شهر" className="text-white hover:bg-primary/20 focus:bg-primary/20">اشتراك يوتيوب بريميوم | شهر (4.00 ر.س)</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
