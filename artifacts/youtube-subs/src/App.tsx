@@ -161,11 +161,9 @@ function Home() {
               <h2 className="text-2xl md:text-3xl font-black text-foreground">اشتراك يوتيوب بريميوم</h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            <div className="flex justify-center">
               {[
-                { id: 1, title: "اشتراك يوتيوب بريميوم | شهر", price: "16.00" },
-                { id: 2, title: "اشتراك يوتيوب بريميوم 3 أشهر", price: "19.00" },
-                { id: 3, title: "اشتراك يوتيوب بريميوم 6 أشهر", price: "24.00" }
+                { id: 1, title: "اشتراك يوتيوب بريميوم شهر على ايميلك", price: "4.00" }
               ].map((p, i) => (
                 <motion.div
                   key={p.id}
@@ -289,9 +287,7 @@ function Home() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent dir="rtl">
-                              <SelectItem value="شهر">اشتراك يوتيوب بريميوم | شهر (16.00 ريال)</SelectItem>
-                              <SelectItem value="3أشهر">اشتراك يوتيوب بريميوم 3 أشهر (19.00 ريال)</SelectItem>
-                              <SelectItem value="6أشهر">اشتراك يوتيوب بريميوم 6 أشهر (24.00 ريال)</SelectItem>
+                              <SelectItem value="شهر">اشتراك يوتيوب بريميوم شهر على ايميلك (4.00 ريال)</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
