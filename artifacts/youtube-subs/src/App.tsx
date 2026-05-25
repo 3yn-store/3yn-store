@@ -86,10 +86,10 @@ function Footer() {
           <div className="md:px-8">
              <h4 className="text-white font-bold text-lg mb-6 relative inline-block after:content-[''] after:absolute after:-bottom-3 after:right-0 after:w-1/2 after:h-0.5 after:bg-primary pb-1">روابط مهمة</h4>
              <ul className="space-y-4 text-sm mt-4">
-               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الاسترداد والإسترجاع</a></li>
-               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">الشروط والأحكام</a></li>
-               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الخصوصية</a></li>
-               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">من نحن</a></li>
+               <li><Link href="/policy/returns" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الاسترداد والإسترجاع</Link></li>
+               <li><Link href="/policy/terms" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">الشروط والأحكام</Link></li>
+               <li><Link href="/policy/privacy" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الخصوصية</Link></li>
+               <li><Link href="/about" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">من نحن</Link></li>
              </ul>
           </div>
 
@@ -97,21 +97,9 @@ function Footer() {
              <h4 className="text-white font-bold text-lg mb-6 relative inline-block after:content-[''] after:absolute after:-bottom-3 after:right-0 after:w-1/2 after:h-0.5 after:bg-primary pb-1">تواصل معنا</h4>
              <ul className="space-y-5 text-sm mt-4">
                <li>
-                 <a href="#" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
-                   <Mail className="w-5 h-5 text-primary" />
-                   contact@saudiprem.net
-                 </a>
-               </li>
-               <li>
-                 <a href="#" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
+                 <a href="https://wa.me/966500708427" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
                    <Phone className="w-5 h-5 text-primary" />
-                   دعم الواتساب
-                 </a>
-               </li>
-               <li>
-                 <a href="#" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
-                   <Send className="w-5 h-5 text-primary" />
-                   قناة التليجرام
+                   <span dir="ltr">0500708427</span>
                  </a>
                </li>
              </ul>
@@ -702,12 +690,134 @@ function SupportPage() {
   );
 }
 
+function PolicyPage({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div dir="rtl" className="min-h-screen font-sans text-foreground overflow-x-hidden flex flex-col bg-transparent">
+      <TopBar />
+      <Navbar />
+      <main className="flex-1 py-12">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <Card className="shadow-2xl overflow-hidden" style={{background: "rgba(18,18,32,0.8)", border: "1px solid rgba(121,40,202,0.3)", backdropFilter: "blur(10px)"}}>
+              <div className="border-b p-8" style={{background: "rgba(0,0,0,0.2)", borderColor: "rgba(255,0,128,0.15)"}}>
+                <h1 className="text-3xl md:text-4xl font-black text-center" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>{title}</h1>
+              </div>
+              <CardContent className="p-6 md:p-10 space-y-6 text-muted-foreground leading-relaxed font-medium">
+                {children}
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function ReturnsPage() {
+  return (
+    <PolicyPage title="سياسة الاسترداد والإسترجاع">
+      <h3 className="text-xl font-bold text-white mb-2">آلية عمل الاشتراك:</h3>
+      <p>يعمل الاشتراك عبر إرسال دعوة انضمام لمجموعة عائلة جوجل على بريدك الإلكتروني من جوجل مباشرةً، وما إن تقبل الدعوة حتى يبدأ اشتراكك تلقائياً.</p>
+      
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">شروط الاسترداد:</h3>
+      <ul className="list-disc list-inside space-y-2">
+        <li>في حال عدم قبول دعوة الانضمام خلال 24 ساعة من إرسالها، يحق لك طلب استرداد كامل المبلغ.</li>
+        <li>بعد قبول الدعوة، لا يمكن استرداد المبلغ تحت أي ظرف.</li>
+        <li>في حال كان البريد الإلكتروني قد انضم مسبقاً إلى مجموعة عائلة خلال آخر 12 شهراً، ولم تُبلغنا بذلك مسبقاً، لا يحق لك الاسترداد. الحل هو استخدام بريد إلكتروني مختلف لم يكن في مجموعة عائلة خلال الـ 12 شهراً الماضية.</li>
+        <li>في حال وجود سبب تقني مثبت من جانبنا، سيتم استرداد المبلغ كاملاً.</li>
+      </ul>
+
+      <h3 className="text-xl font-bold text-amber-500 mt-8 mb-2">ملاحظة مهمة:</h3>
+      <p>إذا كنت قد انضممت لمجموعة عائلة خلال آخر 12 شهراً، فأنت بحاجة لتزويدنا ببريد إلكتروني آخر (جديد أو بديل) لم يُستخدم في مجموعة عائلة خلال تلك الفترة.</p>
+
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">للتواصل بشأن الاسترداد:</h3>
+      <p>تواصل معنا عبر واتساب: <span dir="ltr" className="text-primary font-bold">0500708427</span></p>
+    </PolicyPage>
+  );
+}
+
+function TermsPage() {
+  return (
+    <PolicyPage title="الشروط والأحكام">
+      <h3 className="text-xl font-bold text-white mb-2">آلية الاشتراك:</h3>
+      <p>يعمل اشتراك يوتيوب بريميوم عبر نظام مجموعة العائلة من جوجل. بعد إتمام الطلب، تصلك رسالة رسمية من جوجل على بريدك الإلكتروني تدعوك للانضمام لمجموعة عائلة. ما عليك سوى قبول الدعوة والاستمتاع بجميع مميزات يوتيوب بريميوم.</p>
+      
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">شروط الاستخدام:</h3>
+      <ul className="list-disc list-inside space-y-2">
+        <li>يجب قبول دعوة الانضمام خلال 24 ساعة من تاريخ إرسالها. بعد انتهاء المهلة، لا يمكن إعادة إرسال الدعوة أو استرداد المبلغ.</li>
+        <li>لا يمكن لأي بريد إلكتروني الانضمام لأكثر من مجموعة عائلة واحدة كل 12 شهراً. إذا كنت قد انضممت لمجموعة عائلة في الأشهر الـ 12 الماضية، يجب تزويدنا ببريد إلكتروني آخر لم يُستخدم في مجموعة عائلة خلال تلك المدة.</li>
+        <li>لا يُسمح بمشاركة الاشتراك مع أطراف خارجية.</li>
+        <li>الاشتراك شخصي ولا يُحوَّل.</li>
+        <li>نحتفظ بالحق في إنهاء الاشتراك في حال ثبوت إساءة الاستخدام دون استرداد.</li>
+      </ul>
+
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">مدة التفعيل:</h3>
+      <p>تتراوح مدة التفعيل بين 10 و30 دقيقة من إتمام الطلب بإذن الله.</p>
+    </PolicyPage>
+  );
+}
+
+function PrivacyPage() {
+  return (
+    <PolicyPage title="سياسة الخصوصية">
+      <h3 className="text-xl font-bold text-white mb-2">المعلومات التي نجمعها:</h3>
+      <p>نجمع فقط البريد الإلكتروني الذي تزودنا به لغرض إرسال دعوة مجموعة العائلة. لا نطلب ولا نخزن كلمات المرور تحت أي ظرف.</p>
+      
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">كيف نستخدم معلوماتك:</h3>
+      <ul className="list-disc list-inside space-y-2">
+        <li>يُستخدم بريدك الإلكتروني حصراً لإرسال دعوة انضمام يوتيوب بريميوم عبر جوجل.</li>
+        <li>رقم جوالك يُستخدم للتواصل معك عند الحاجة عبر واتساب فقط.</li>
+        <li>لا نشارك بياناتك مع أي طرف ثالث.</li>
+      </ul>
+
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">أمان بياناتك:</h3>
+      <p>نلتزم بحفظ بياناتك وعدم الإفصاح عنها لأي جهة خارجية. تواصلنا معك يكون عبر واتساب فقط، ولن نطلب منك أي كلمة مرور أو معلومة حساسة.</p>
+    </PolicyPage>
+  );
+}
+
+function AboutPage() {
+  return (
+    <PolicyPage title="من نحن">
+      <h3 className="text-xl font-bold text-white mb-2">متجر يوتيوب بريميوم</h3>
+      <p>متجرنا متخصص في توفير اشتراكات يوتيوب بريميوم الأصلية بأسعار منافسة توفر أكثر من 50% مقارنة بالسعر الرسمي.</p>
+      
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">كيف يعمل اشتراكنا؟</h3>
+      <p>نعمل عبر نظام مجموعة العائلة الرسمي من جوجل. بعد طلبك، نضيفك لمجموعة العائلة عبر بريدك الإلكتروني مباشرةً. ستصلك رسالة رسمية من جوجل تطلب منك الانضمام، وما إن تقبلها حتى تبدأ الاستمتاع بجميع مميزات يوتيوب بريميوم دون أي خطوات إضافية.</p>
+
+      <h3 className="text-xl font-bold text-amber-500 mt-8 mb-2">ملاحظة بخصوص البريد الإلكتروني:</h3>
+      <p>يُشترط ألا يكون البريد الإلكتروني المقدَّم قد انضم لمجموعة عائلة خلال آخر 12 شهراً. إذا كان كذلك، يرجى تزويدنا ببريد إلكتروني بديل.</p>
+
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">لماذا نحن؟</h3>
+      <ul className="list-disc list-inside space-y-2">
+        <li>توفير أكثر من 50% من سعر الاشتراك الرسمي</li>
+        <li>اشتراكات أصلية 100% عبر جوجل</li>
+        <li>تفعيل على بريدك مباشرة دون طلب كلمة المرور</li>
+        <li>دعم عملاء فوري 24/7 عبر واتساب</li>
+        <li>لا يحتاج تجديداً تلقائياً</li>
+      </ul>
+
+      <h3 className="text-xl font-bold text-white mt-8 mb-2">تواصل معنا:</h3>
+      <p>واتساب: <span dir="ltr" className="text-primary font-bold">0500708427</span></p>
+    </PolicyPage>
+  );
+}
+
 export default function App() {
   return (
     <>
       <Switch>
         <Route path="/product" component={ProductDetail} />
         <Route path="/support" component={SupportPage} />
+        <Route path="/policy/returns" component={ReturnsPage} />
+        <Route path="/policy/terms" component={TermsPage} />
+        <Route path="/policy/privacy" component={PrivacyPage} />
+        <Route path="/about" component={AboutPage} />
         <Route path="/" component={Home} />
         <Route component={Home} />
       </Switch>
