@@ -165,11 +165,13 @@ function ProductDetail() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="h-[400px] bg-gradient-to-br from-red-600 to-red-800 rounded-2xl relative flex flex-col items-center justify-center overflow-hidden shadow-lg"
+            className="h-[400px] rounded-2xl relative flex flex-col items-center justify-center overflow-hidden shadow-2xl"
+            style={{background: "linear-gradient(135deg, #0f0c29, #302b63, #24243e)"}}
           >
-            <div className="absolute inset-0 bg-black/10" />
-            <Youtube className="w-24 h-24 text-white mb-4 relative z-10 drop-shadow-md" fill="white" />
-            <span className="text-white font-black text-3xl tracking-tight drop-shadow-md relative z-10">يوتيوب بريميوم</span>
+            <div className="absolute inset-0 opacity-40" style={{backgroundImage: "radial-gradient(circle at 25% 75%, #ff0080 0%, transparent 55%), radial-gradient(circle at 75% 25%, #7928ca 0%, transparent 55%)"}} />
+            <div className="absolute inset-0 opacity-10" style={{backgroundImage: "repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)", backgroundSize: "20px 20px"}} />
+            <Youtube className="w-28 h-28 mb-4 relative z-10" fill="white" style={{filter: "drop-shadow(0 0 30px rgba(255,0,128,0.8)) drop-shadow(0 0 60px rgba(121,40,202,0.5))"}} />
+            <span className="text-white font-black text-3xl tracking-tight relative z-10" style={{textShadow: "0 0 30px rgba(255,0,128,0.9), 0 2px 8px rgba(0,0,0,0.5)"}}>يوتيوب بريميوم</span>
             <Badge className="absolute bottom-6 right-6 bg-white text-red-700 hover:bg-white/90 font-bold text-lg px-4 py-1">
               16.00 ر.س
             </Badge>
@@ -437,13 +439,15 @@ function Home() {
                     onClick={() => setLocation("/product")}
                     data-testid={`card-product-${p.id}`}
                   >
-                    <div className="h-48 bg-gradient-to-br from-red-600 to-red-800 relative flex flex-col items-center justify-center overflow-hidden">
-                       <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
-                       <div className="absolute top-3 right-3 bg-white/20 backdrop-blur-md rounded px-2.5 py-1 text-[10px] text-white font-bold border border-white/10">
+                    <div className="h-48 relative flex flex-col items-center justify-center overflow-hidden" style={{background: "linear-gradient(135deg, #0f0c29, #302b63, #24243e)"}}>
+                       <div className="absolute inset-0 opacity-30" style={{backgroundImage: "radial-gradient(circle at 20% 80%, #ff0080 0%, transparent 50%), radial-gradient(circle at 80% 20%, #7928ca 0%, transparent 50%)"}} />
+                       <div className="absolute top-3 right-3 bg-white/10 backdrop-blur-md rounded px-2.5 py-1 text-[10px] text-white/90 font-bold border border-white/20">
                          رقمي
                        </div>
-                       <Youtube className="w-16 h-16 text-white mb-2 relative z-10 drop-shadow-md group-hover:scale-110 transition-transform duration-300" fill="white" />
-                       <span className="text-white font-black text-xl tracking-tight drop-shadow-md relative z-10">يوتيوب بريميوم</span>
+                       <div className="relative z-10 flex flex-col items-center group-hover:scale-110 transition-transform duration-300">
+                         <Youtube className="w-16 h-16 drop-shadow-2xl" style={{color: "#fff", filter: "drop-shadow(0 0 18px rgba(255,0,128,0.7))"}} fill="white" />
+                         <span className="text-white font-black text-xl tracking-tight mt-1" style={{textShadow: "0 0 20px rgba(121,40,202,0.8)"}}>يوتيوب بريميوم</span>
+                       </div>
                     </div>
                     <CardContent className="p-6 flex flex-col relative z-10 bg-card">
                       <h3 className="font-bold text-lg mb-6 text-foreground h-14 leading-tight">{p.title}</h3>
