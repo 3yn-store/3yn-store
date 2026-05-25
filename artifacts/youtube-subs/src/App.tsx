@@ -29,9 +29,9 @@ type OrderFormValues = z.infer<typeof orderFormSchema>;
 
 function TopBar() {
   return (
-    <div className="bg-zinc-900 text-white text-xs md:text-sm py-2 px-4 flex items-center justify-between">
+    <div className="text-white text-xs md:text-sm py-2 px-4 flex items-center justify-between" style={{background: "linear-gradient(90deg, #0f0c29, #302b63)"}}>
       <div className="container mx-auto flex justify-between items-center px-4 max-w-7xl">
-        <span className="flex-1 text-center">استخدم الكوبون (بريميوم) وأحصل على تخفيضات لجميع الاشتراكات</span>
+        <span className="flex-1 text-center">استخدم الكوبون (<span style={{color: "#ff80bf"}}>بريميوم</span>) وأحصل على تخفيضات لجميع الاشتراكات</span>
         <Bell className="w-4 h-4 ml-2" />
       </div>
     </div>
@@ -40,26 +40,26 @@ function TopBar() {
 
 function Navbar() {
   return (
-    <nav className="bg-white border-b border-border sticky top-0 z-50">
+    <nav className="border-b sticky top-0 z-50" style={{background: "rgba(10, 10, 20, 0.95)", backdropFilter: "blur(20px)", borderBottom: "1px solid rgba(255,0,128,0.15)"}}>
        <div className="container mx-auto px-4 max-w-7xl h-16 flex items-center justify-between">
          <Link href="/">
            <div className="flex items-center gap-2 cursor-pointer">
               <div className="bg-primary text-white p-1 rounded-md flex items-center justify-center">
                 <PlaySquare className="w-6 h-6 fill-current text-white" />
               </div>
-              <span className="font-bold text-lg md:text-xl tracking-tight">يوتيوب بريميوم</span>
+              <span className="font-bold text-lg md:text-xl tracking-tight" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>يوتيوب بريميوم</span>
            </div>
          </Link>
 
          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
-            <Link href="/"><span className="hover:text-primary transition-colors text-muted-foreground cursor-pointer">الرئيسية</span></Link>
-            <Link href="/#products"><span className="text-primary font-bold transition-colors cursor-pointer">يوتيوب بريميوم</span></Link>
-            <Link href="/#order"><span className="hover:text-primary transition-colors text-muted-foreground cursor-pointer">إتمام الطلب</span></Link>
-            <a href="#" className="hover:text-primary transition-colors text-muted-foreground">حسابي</a>
+            <Link href="/"><span className="hover:text-[#ff0080] transition-colors text-muted-foreground cursor-pointer">الرئيسية</span></Link>
+            <Link href="/#products"><span className="text-[#ff0080] font-bold transition-colors cursor-pointer">يوتيوب بريميوم</span></Link>
+            <Link href="/#order"><span className="hover:text-[#ff0080] transition-colors text-muted-foreground cursor-pointer">إتمام الطلب</span></Link>
+            <a href="#" className="hover:text-[#ff0080] transition-colors text-muted-foreground">حسابي</a>
          </div>
 
          <div className="flex items-center gap-4">
-            <button className="text-foreground hover:text-primary transition-colors" data-testid="button-search">
+            <button className="text-foreground hover:text-[#ff0080] transition-colors" data-testid="button-search">
               <Search className="w-5 h-5 text-muted-foreground" />
             </button>
          </div>
@@ -70,7 +70,7 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer className="bg-zinc-950 text-white pt-16 pb-8 border-t-4 border-primary mt-auto">
+    <footer className="text-white pt-16 pb-8 mt-auto" style={{background: "rgba(10, 10, 20, 0.95)", borderTop: "1px solid rgba(255,0,128,0.2)"}}>
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16 text-zinc-400">
           <div>
@@ -78,7 +78,7 @@ function Footer() {
                <div className="bg-primary p-1.5 rounded-lg flex items-center justify-center">
                  <PlaySquare className="w-6 h-6 fill-white text-white" />
                </div>
-               يوتيوب بريميوم
+               <span style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>يوتيوب بريميوم</span>
             </h4>
             <p className="text-sm leading-relaxed mb-6">
               متجرك الأول المعتمد لبيع اشتراكات اليوتيوب بريميوم بأفضل الأسعار وأسرع وقت تفعيل. خدمة عملاء على مدار الساعة لخدمتكم وتلبية احتياجاتكم.
@@ -88,10 +88,10 @@ function Footer() {
           <div className="md:px-8">
              <h4 className="text-white font-bold text-lg mb-6 relative inline-block after:content-[''] after:absolute after:-bottom-3 after:right-0 after:w-1/2 after:h-0.5 after:bg-primary pb-1">روابط مهمة</h4>
              <ul className="space-y-4 text-sm mt-4">
-               <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الاسترداد والإسترجاع</a></li>
-               <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">الشروط والأحكام</a></li>
-               <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الخصوصية</a></li>
-               <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">من نحن</a></li>
+               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الاسترداد والإسترجاع</a></li>
+               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">الشروط والأحكام</a></li>
+               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">سياسة الخصوصية</a></li>
+               <li><a href="#" className="hover:text-[#ff0080] transition-colors flex items-center gap-2 before:content-[''] before:w-1 before:h-1 before:bg-primary before:rounded-full">من نحن</a></li>
              </ul>
           </div>
 
@@ -99,19 +99,19 @@ function Footer() {
              <h4 className="text-white font-bold text-lg mb-6 relative inline-block after:content-[''] after:absolute after:-bottom-3 after:right-0 after:w-1/2 after:h-0.5 after:bg-primary pb-1">تواصل معنا</h4>
              <ul className="space-y-5 text-sm mt-4">
                <li>
-                 <a href="#" className="flex items-center gap-3 hover:text-primary transition-colors">
+                 <a href="#" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
                    <Mail className="w-5 h-5 text-primary" />
                    contact@saudiprem.net
                  </a>
                </li>
                <li>
-                 <a href="#" className="flex items-center gap-3 hover:text-primary transition-colors">
+                 <a href="#" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
                    <Phone className="w-5 h-5 text-primary" />
                    دعم الواتساب
                  </a>
                </li>
                <li>
-                 <a href="#" className="flex items-center gap-3 hover:text-primary transition-colors">
+                 <a href="#" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
                    <Send className="w-5 h-5 text-primary" />
                    قناة التليجرام
                  </a>
@@ -144,13 +144,13 @@ function ProductDetail() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen bg-zinc-50 font-sans text-foreground overflow-x-hidden flex flex-col">
+    <div dir="rtl" className="min-h-screen font-sans text-foreground overflow-x-hidden flex flex-col bg-transparent">
       <TopBar />
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 max-w-6xl py-8">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-8">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-8 p-3 rounded-lg" style={{background: "rgba(18,18,32,0.8)", backdropFilter: "blur(10px)"}}>
           <Link href="/"><span className="hover:text-primary cursor-pointer transition-colors">الرئيسية</span></Link>
           <ChevronRight className="w-4 h-4 rotate-180" />
           <Link href="/#products"><span className="hover:text-primary cursor-pointer transition-colors">يوتيوب بريميوم</span></Link>
@@ -165,8 +165,8 @@ function ProductDetail() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="h-[400px] rounded-2xl relative flex flex-col items-center justify-center overflow-hidden shadow-2xl"
-            style={{background: "linear-gradient(135deg, #0f0c29, #302b63, #24243e)"}}
+            className="h-[400px] rounded-2xl relative flex flex-col items-center justify-center overflow-hidden shadow-2xl border"
+            style={{background: "linear-gradient(135deg, #0f0c29, #302b63, #24243e)", borderColor: "rgba(255,0,128,0.2)"}}
           >
             <div className="absolute inset-0 opacity-40" style={{backgroundImage: "radial-gradient(circle at 25% 75%, #ff0080 0%, transparent 55%), radial-gradient(circle at 75% 25%, #7928ca 0%, transparent 55%)"}} />
             <div className="absolute inset-0 opacity-10" style={{backgroundImage: "repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%)", backgroundSize: "20px 20px"}} />
@@ -182,21 +182,22 @@ function ProductDetail() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex flex-col justify-center space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-border"
+            className="flex flex-col justify-center space-y-6 p-8 rounded-2xl"
+            style={{background: "rgba(18,18,32,0.8)", border: "1px solid rgba(121,40,202,0.2)", backdropFilter: "blur(10px)"}}
           >
             <div className="space-y-2">
-              <h1 className="text-3xl font-black text-foreground leading-tight">اشتراك يوتيوب بريميوم | شهر</h1>
+              <h1 className="text-3xl font-black text-foreground leading-tight" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>اشتراك يوتيوب بريميوم | شهر</h1>
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                <span className="text-green-600 font-medium text-sm">متوفر في المخزون</span>
+                <span className="inline-flex items-center justify-center w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.8)]"></span>
+                <span className="text-green-500 font-medium text-sm">متوفر في المخزون</span>
               </div>
             </div>
             
-            <div className="text-4xl font-black text-primary border-y border-border py-4">
+            <div className="text-4xl font-black text-primary border-y py-4" style={{borderColor: "rgba(255,0,128,0.2)"}}>
               16.00 <span className="text-xl font-bold text-primary/70">ر.س</span>
             </div>
             
-            <Button onClick={handlePay} className="w-full h-14 text-lg font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-0.5" data-testid="button-pay-now">
+            <Button onClick={handlePay} className="w-full h-14 text-lg font-bold rounded-xl transition-all hover:-translate-y-0.5" style={{boxShadow: "0 0 20px rgba(255,0,128,0.4)"}} data-testid="button-pay-now">
               ادفع الآن
             </Button>
             
@@ -213,9 +214,9 @@ function ProductDetail() {
         {/* Info Sections */}
         <div className="space-y-6 max-w-4xl mx-auto">
           {/* Section 1 */}
-          <Card className="border border-border/50 shadow-sm bg-white">
+          <Card className="shadow-sm" style={{background: "rgba(18,18,32,0.8)", border: "1px solid rgba(121,40,202,0.2)", backdropFilter: "blur(10px)"}}>
             <CardContent className="p-6 md:p-8 space-y-4">
-              <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
+              <h3 className="text-xl font-bold text-foreground flex items-center gap-2" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>
                 <PlaySquare className="w-6 h-6 text-primary" />
                 مميزات اشتراك يوتيوب بريميوم YouTube Premium
               </h3>
@@ -237,9 +238,9 @@ function ProductDetail() {
           </Card>
 
           {/* Section 2 */}
-          <Card className="border border-border/50 shadow-sm bg-white">
+          <Card className="shadow-sm" style={{background: "rgba(18,18,32,0.8)", border: "1px solid rgba(121,40,202,0.2)", backdropFilter: "blur(10px)"}}>
             <CardContent className="p-6 md:p-8 space-y-4">
-              <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
+              <h3 className="text-xl font-bold text-foreground flex items-center gap-2" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>
                 <Shield className="w-6 h-6 text-primary" />
                 لماذا متجر سعودي بريم؟
               </h3>
@@ -269,42 +270,48 @@ function ProductDetail() {
           </Card>
 
           {/* Section 3 */}
-          <Card className="border border-border/50 shadow-sm bg-white">
+          <Card className="shadow-sm" style={{background: "rgba(18,18,32,0.8)", border: "1px solid rgba(121,40,202,0.2)", backdropFilter: "blur(10px)"}}>
             <CardContent className="p-6 md:p-8 space-y-6">
-              <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
+              <h3 className="text-xl font-bold text-foreground flex items-center gap-2" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>
                 <Zap className="w-6 h-6 text-primary" />
                 خطوات التفعيل بعد الشراء
               </h3>
               
-              <div className="space-y-4">
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold shrink-0">1</div>
-                  <p className="text-muted-foreground font-medium pt-1">اطلب المدة التي تريدها — يتوفر على متجرنا إشتراك يوتيوب بريميوم | سنة | 6 أشهر | 3 أشهر | شهر واحد</p>
+              <div className="space-y-4 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary before:to-accent">
+                <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary bg-zinc-900 text-primary shadow-[0_0_10px_rgba(255,0,128,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold">1</div>
+                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl" style={{background: "rgba(18,18,32,0.5)", border: "1px solid rgba(255,0,128,0.15)"}}>
+                    <p className="text-foreground font-medium">اطلب المدة التي تريدها — يتوفر على متجرنا إشتراك يوتيوب بريميوم | سنة | 6 أشهر | 3 أشهر | شهر واحد</p>
+                  </div>
                 </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold shrink-0">2</div>
-                  <p className="text-muted-foreground font-medium pt-1">راح توصلك رسالة رسمية من جوجل تطلب منك الإنضمام لمجموعة تابعة لنا للإشتراك في اليوتيوب</p>
+                <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary bg-zinc-900 text-primary shadow-[0_0_10px_rgba(255,0,128,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold">2</div>
+                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl" style={{background: "rgba(18,18,32,0.5)", border: "1px solid rgba(255,0,128,0.15)"}}>
+                    <p className="text-foreground font-medium">راح توصلك رسالة رسمية من جوجل تطلب منك الإنضمام لمجموعة تابعة لنا للإشتراك في اليوتيوب</p>
+                  </div>
                 </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold shrink-0">3</div>
-                  <p className="text-muted-foreground font-medium pt-1">ما عليك غير تقبل الدعوة واستمتع باشتراكك مدفوع وما يحتاج أي خطوات ثانية</p>
+                <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary bg-zinc-900 text-primary shadow-[0_0_10px_rgba(255,0,128,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold">3</div>
+                  <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl" style={{background: "rgba(18,18,32,0.5)", border: "1px solid rgba(255,0,128,0.15)"}}>
+                    <p className="text-foreground font-medium">ما عليك غير تقبل الدعوة واستمتع باشتراكك مدفوع وما يحتاج أي خطوات ثانية</p>
+                  </div>
                 </div>
               </div>
               
-              <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-center gap-3 text-blue-800 mt-6">
-                <Clock className="w-6 h-6 shrink-0" />
+              <div className="rounded-xl p-4 flex items-center gap-3 mt-6" style={{background: "rgba(121,40,202,0.15)", border: "1px solid rgba(121,40,202,0.3)", color: "#e9d5ff"}}>
+                <Clock className="w-6 h-6 shrink-0 text-accent" />
                 <p className="font-bold text-sm md:text-base">سرعة التفعيل مابين 10 دقائق الى 30 دقيقة من إتمام الطلب إن شاء الله</p>
               </div>
             </CardContent>
           </Card>
 
           {/* Section 4 */}
-          <Card className="border-amber-200 shadow-sm bg-amber-50">
+          <Card className="shadow-sm" style={{background: "rgba(30,20,10,0.8)", border: "1px solid rgba(217,119,6,0.3)", backdropFilter: "blur(10px)"}}>
             <CardContent className="p-6 md:p-8 space-y-4">
-              <h3 className="text-xl font-bold text-amber-900 flex items-center gap-2">
+              <h3 className="text-xl font-bold text-amber-500 flex items-center gap-2">
                 ملاحظات هامة
               </h3>
-              <ul className="space-y-3 mt-4 text-amber-800 font-medium list-disc list-inside px-4">
+              <ul className="space-y-3 mt-4 text-amber-200/80 font-medium list-disc list-inside px-4">
                 <li>لا يمكنك تغير الى عائله جديده الا مره واحده كل 12 شهر</li>
                 <li className="leading-relaxed">المهلة المحددة لقبول الدعوة هي 24 ساعة من وقت ارسال الدعوة (يعني ضروري تقبل دعوة الإنضمام خلال 24 ساعة) بعد انتهاء المهلة ما يحقلك طلب دعوة جديد أو تعديل أو إسترجاع تكلفة الطلب إلا في حال يوجد سبب حقيقي.</li>
               </ul>
@@ -314,8 +321,8 @@ function ProductDetail() {
       </main>
 
       {/* Sticky Bottom CTA for Mobile */}
-      <div className="sticky bottom-0 left-0 right-0 p-4 bg-white/80 backdrop-blur-md border-t border-border shadow-[0_-10px_40px_rgba(0,0,0,0.05)] z-40 md:hidden flex justify-center">
-        <Button onClick={handlePay} className="w-full max-w-sm h-14 text-lg font-bold rounded-xl shadow-lg shadow-primary/20" data-testid="button-pay-now-mobile">
+      <div className="sticky bottom-0 left-0 right-0 p-4 border-t z-40 md:hidden flex justify-center" style={{background: "rgba(10, 10, 20, 0.95)", backdropFilter: "blur(20px)", borderTop: "1px solid rgba(255,0,128,0.2)"}}>
+        <Button onClick={handlePay} className="w-full max-w-sm h-14 text-lg font-bold rounded-xl" style={{boxShadow: "0 0 20px rgba(255,0,128,0.4)"}} data-testid="button-pay-now-mobile">
           ادفع الآن
         </Button>
       </div>
@@ -350,7 +357,7 @@ function Home() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-background font-sans text-foreground overflow-x-hidden flex flex-col">
+    <div dir="rtl" className="min-h-screen font-sans text-foreground overflow-x-hidden flex flex-col bg-transparent">
       <TopBar />
       <Navbar />
 
@@ -362,22 +369,24 @@ function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="bg-gradient-to-r from-red-600 to-primary rounded-[2rem] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl shadow-primary/20 relative overflow-hidden"
+              className="rounded-[2rem] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden border"
+              style={{background: "linear-gradient(135deg, #0f0c29, #302b63, #24243e)", boxShadow: "0 0 40px rgba(255,0,128,0.15)", borderColor: "rgba(255,0,128,0.3)"}}
             >
+              <div className="absolute inset-0 opacity-40" style={{backgroundImage: "radial-gradient(circle at 25% 75%, #ff0080 0%, transparent 55%), radial-gradient(circle at 75% 25%, #7928ca 0%, transparent 55%)"}} />
               {/* Pattern Overlay */}
               <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10 mix-blend-overlay pointer-events-none" />
               
               <div className="flex-1 space-y-6 z-10">
-                <div className="text-xs md:text-sm font-bold bg-white/20 inline-block px-4 py-1.5 rounded-full backdrop-blur-sm shadow-sm border border-white/10">
+                <div className="text-xs md:text-sm font-bold bg-white/10 inline-block px-4 py-1.5 rounded-full backdrop-blur-md shadow-sm border border-white/20">
                   يوتيوب بريميوم
                 </div>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.2] drop-shadow-sm">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.2] drop-shadow-sm text-white">
                   وجهتك الافضل لإشتراكات اليوتيوب
                 </h1>
                 <ul className="space-y-4 text-white/95 font-medium mt-6 text-lg">
-                  <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-white" /> اشتراكات اصلية 100%</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-white" /> ضمان دائم على طول فترة الاشتراك</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-white" /> دعم 24 ساعة للعملاء</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff0080]" style={{filter: "drop-shadow(0 0 5px rgba(255,0,128,0.5))"}} /> اشتراكات اصلية 100%</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff0080]" style={{filter: "drop-shadow(0 0 5px rgba(255,0,128,0.5))"}} /> ضمان دائم على طول فترة الاشتراك</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff0080]" style={{filter: "drop-shadow(0 0 5px rgba(255,0,128,0.5))"}} /> دعم 24 ساعة للعملاء</li>
                 </ul>
                 
                 <div className="pt-6 flex items-center gap-6 text-white/90">
@@ -392,11 +401,11 @@ function Home() {
                   initial={{ rotate: -5, scale: 0.95 }}
                   animate={{ rotate: -2, scale: 1 }}
                   transition={{ duration: 2, repeat: Infinity, repeatType: "mirror" }}
-                  className="bg-white/10 backdrop-blur-md border border-white/20 rounded-[2rem] p-3 shadow-2xl"
+                  className="bg-white/5 backdrop-blur-md border border-white/10 rounded-[2rem] p-3 shadow-2xl"
                 >
                   <div className="bg-black/90 rounded-[1.5rem] aspect-[9/18] p-4 flex flex-col relative overflow-hidden shadow-inner border border-zinc-800">
                      <div className="flex justify-between items-center mb-6">
-                       <Youtube className="w-8 h-8 text-primary" />
+                       <Youtube className="w-8 h-8 text-primary" style={{filter: "drop-shadow(0 0 8px rgba(255,0,128,0.6))"}} />
                        <div className="w-8 h-8 bg-zinc-800 rounded-full" />
                      </div>
                      <div className="bg-zinc-800 w-full h-36 rounded-xl mb-4" />
@@ -406,7 +415,7 @@ function Home() {
                      </div>
                      <div className="bg-zinc-800 w-full h-32 rounded-xl" />
                      
-                     <div className="absolute bottom-6 left-6 right-6 bg-primary text-white text-center py-2.5 rounded-xl font-bold text-sm tracking-widest shadow-lg shadow-primary/50">
+                     <div className="absolute bottom-6 left-6 right-6 text-white text-center py-2.5 rounded-xl font-bold text-sm tracking-widest" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", boxShadow: "0 0 20px rgba(255,0,128,0.5)"}}>
                        PREMIUM
                      </div>
                   </div>
@@ -419,8 +428,8 @@ function Home() {
         {/* Products Section */}
         <section id="products" className="py-16">
           <div className="container mx-auto px-4 max-w-7xl">
-            <div className="mb-12 flex justify-between items-end border-b border-border pb-4">
-              <h2 className="text-2xl md:text-3xl font-black text-foreground">اشتراك يوتيوب بريميوم</h2>
+            <div className="mb-12 flex justify-between items-end border-b pb-4" style={{borderColor: "rgba(255,0,128,0.2)"}}>
+              <h2 className="text-2xl md:text-3xl font-black text-foreground" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>اشتراك يوتيوب بريميوم</h2>
             </div>
 
             <div className="flex justify-center">
@@ -435,8 +444,17 @@ function Home() {
                   transition={{ duration: 0.4, delay: i * 0.1 }}
                 >
                   <Card 
-                    className="overflow-hidden border border-border shadow-sm hover:shadow-2xl transition-all duration-300 hover:scale-[1.02] group bg-card cursor-pointer w-full max-w-sm"
+                    className="overflow-hidden shadow-sm transition-all duration-300 hover:scale-[1.02] group cursor-pointer w-full max-w-sm"
+                    style={{background: "rgba(18,18,32,0.8)", border: "1px solid rgba(121,40,202,0.3)", backdropFilter: "blur(10px)"}}
                     onClick={() => setLocation("/product")}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.border = "1px solid rgba(255,0,128,0.5)";
+                      e.currentTarget.style.boxShadow = "0 0 30px rgba(255,0,128,0.15)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.border = "1px solid rgba(121,40,202,0.3)";
+                      e.currentTarget.style.boxShadow = "none";
+                    }}
                     data-testid={`card-product-${p.id}`}
                   >
                     <div className="h-48 relative flex flex-col items-center justify-center overflow-hidden" style={{background: "linear-gradient(135deg, #0f0c29, #302b63, #24243e)"}}>
@@ -449,7 +467,7 @@ function Home() {
                          <span className="text-white font-black text-xl tracking-tight mt-1" style={{textShadow: "0 0 20px rgba(121,40,202,0.8)"}}>يوتيوب بريميوم</span>
                        </div>
                     </div>
-                    <CardContent className="p-6 flex flex-col relative z-10 bg-card">
+                    <CardContent className="p-6 flex flex-col relative z-10 bg-transparent">
                       <h3 className="font-bold text-lg mb-6 text-foreground h-14 leading-tight">{p.title}</h3>
                       <div className="flex justify-between items-end">
                         <span className="text-3xl font-black text-primary">{p.price} <span className="text-sm font-bold text-primary/70">ر.س</span></span>
@@ -463,9 +481,9 @@ function Home() {
         </section>
 
         {/* Features Strip */}
-        <section className="py-8 border-y border-border bg-card">
+        <section className="py-8 border-y" style={{background: "rgba(10, 10, 20, 0.5)", borderColor: "rgba(121,40,202,0.2)"}}>
           <div className="container mx-auto px-4 max-w-7xl">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-x-reverse divide-border">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-x-reverse" style={{borderColor: "rgba(121,40,202,0.2)"}}>
                {[
                  { icon: Shield, text: "اشتراكات اصلية" },
                  { icon: Clock, text: "ضمان دائم" },
@@ -473,10 +491,10 @@ function Home() {
                  { icon: Zap, text: "توصيل فوري للطلبات" }
                ].map((f, i) => (
                  <div key={i} className="flex flex-col items-center justify-center text-center gap-3 p-2">
-                    <div className="bg-primary/10 p-3 rounded-full">
-                      <f.icon className="w-6 h-6 text-primary" />
+                    <div className="p-3 rounded-full" style={{background: "rgba(121,40,202,0.1)", border: "1px solid rgba(255,0,128,0.15)"}}>
+                      <f.icon className="w-6 h-6 text-primary" style={{filter: "drop-shadow(0 0 5px rgba(255,0,128,0.5))"}} />
                     </div>
-                    <span className="font-bold text-sm md:text-base text-foreground/80">{f.text}</span>
+                    <span className="font-bold text-sm md:text-base text-foreground/90">{f.text}</span>
                  </div>
                ))}
             </div>
@@ -484,11 +502,11 @@ function Home() {
         </section>
 
         {/* Order Form */}
-        <section id="order" className="py-20 bg-zinc-50/50">
+        <section id="order" className="py-20" style={{background: "transparent"}}>
           <div className="container mx-auto px-4 max-w-3xl">
-            <Card className="border border-border/50 shadow-2xl shadow-black/5 rounded-[2rem] overflow-hidden bg-card">
-              <div className="bg-zinc-100/50 border-b border-border p-8 text-center">
-                <h2 className="text-2xl md:text-3xl font-black">إتمام الطلب السريع</h2>
+            <Card className="shadow-2xl rounded-[2rem] overflow-hidden" style={{background: "rgba(18,18,32,0.95)", border: "1px solid rgba(255,0,128,0.2)", backdropFilter: "blur(10px)"}}>
+              <div className="border-b p-8 text-center" style={{background: "rgba(0,0,0,0.2)", borderColor: "rgba(255,0,128,0.15)"}}>
+                <h2 className="text-2xl md:text-3xl font-black" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>إتمام الطلب السريع</h2>
                 <p className="text-muted-foreground mt-2 text-sm md:text-base">سجل بياناتك أدناه وسيتم تفعيل اشتراكك فوراً بعد الدفع</p>
               </div>
               <CardContent className="p-6 md:p-10">
@@ -500,9 +518,9 @@ function Home() {
                         name="fullName"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-sm font-bold">الاسم الكامل</FormLabel>
+                            <FormLabel className="text-sm font-bold text-foreground">الاسم الكامل</FormLabel>
                             <FormControl>
-                              <Input placeholder="أحمد محمد" className="h-12 bg-zinc-50 border-border focus-visible:ring-primary focus-visible:bg-background transition-colors" {...field} data-testid="input-order-name" />
+                              <Input placeholder="أحمد محمد" className="h-12 text-white placeholder:text-muted-foreground transition-colors" style={{background: "rgba(10,10,20,0.8)", border: "1px solid rgba(121,40,202,0.3)"}} {...field} data-testid="input-order-name" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -514,9 +532,9 @@ function Home() {
                         name="phone"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-sm font-bold">رقم الجوال (يفضل واتساب)</FormLabel>
+                            <FormLabel className="text-sm font-bold text-foreground">رقم الجوال (يفضل واتساب)</FormLabel>
                             <FormControl>
-                              <Input placeholder="05xxxxxxxx" type="tel" className="h-12 bg-zinc-50 border-border focus-visible:ring-primary focus-visible:bg-background transition-colors text-right" dir="ltr" {...field} data-testid="input-order-phone" />
+                              <Input placeholder="05xxxxxxxx" type="tel" className="h-12 text-white placeholder:text-muted-foreground transition-colors text-right" style={{background: "rgba(10,10,20,0.8)", border: "1px solid rgba(121,40,202,0.3)"}} dir="ltr" {...field} data-testid="input-order-phone" />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -529,9 +547,9 @@ function Home() {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-bold">البريد الإلكتروني (المراد تفعيله)</FormLabel>
+                          <FormLabel className="text-sm font-bold text-foreground">البريد الإلكتروني (المراد تفعيله)</FormLabel>
                           <FormControl>
-                            <Input placeholder="example@gmail.com" type="email" className="h-12 bg-zinc-50 border-border focus-visible:ring-primary focus-visible:bg-background transition-colors text-right" dir="ltr" {...field} data-testid="input-order-email" />
+                            <Input placeholder="example@gmail.com" type="email" className="h-12 text-white placeholder:text-muted-foreground transition-colors text-right" style={{background: "rgba(10,10,20,0.8)", border: "1px solid rgba(121,40,202,0.3)"}} dir="ltr" {...field} data-testid="input-order-email" />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -543,15 +561,15 @@ function Home() {
                       name="plan"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel className="text-sm font-bold">الباقة المطلوبة</FormLabel>
+                          <FormLabel className="text-sm font-bold text-foreground">الباقة المطلوبة</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                             <FormControl>
-                              <SelectTrigger className="h-12 bg-zinc-50 border-border focus:ring-primary transition-colors" dir="rtl" data-testid="select-order-plan">
+                              <SelectTrigger className="h-12 text-white transition-colors" style={{background: "rgba(10,10,20,0.8)", border: "1px solid rgba(121,40,202,0.3)"}} dir="rtl" data-testid="select-order-plan">
                                 <SelectValue placeholder="اختر الباقة المناسبة" />
                               </SelectTrigger>
                             </FormControl>
-                            <SelectContent dir="rtl">
-                              <SelectItem value="شهر">اشتراك يوتيوب بريميوم | شهر (16.00 ر.س)</SelectItem>
+                            <SelectContent dir="rtl" style={{background: "rgba(18,18,32,0.95)", border: "1px solid rgba(255,0,128,0.2)"}}>
+                              <SelectItem value="شهر" className="text-white hover:bg-primary/20 focus:bg-primary/20">اشتراك يوتيوب بريميوم | شهر (16.00 ر.س)</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -559,7 +577,7 @@ function Home() {
                       )}
                     />
 
-                    <Button type="submit" className="w-full h-14 text-lg font-bold rounded-xl mt-6 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-0.5" data-testid="button-order-submit">
+                    <Button type="submit" className="w-full h-14 text-lg font-bold rounded-xl mt-6 transition-all hover:-translate-y-0.5" style={{boxShadow: "0 0 20px rgba(255,0,128,0.4)"}} data-testid="button-order-submit">
                       <Send className="w-5 h-5 ml-2 rotate-180" />
                       إرسال الطلب
                     </Button>
