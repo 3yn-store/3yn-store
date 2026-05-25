@@ -53,9 +53,7 @@ function Navbar() {
 
          <div className="hidden md:flex items-center gap-6 text-sm font-medium">
             <Link href="/"><span className="hover:text-[#ff0080] transition-colors text-muted-foreground cursor-pointer">الرئيسية</span></Link>
-            <Link href="/#products"><span className="text-[#ff0080] font-bold transition-colors cursor-pointer">يوتيوب بريميوم</span></Link>
-            <Link href="/#order"><span className="hover:text-[#ff0080] transition-colors text-muted-foreground cursor-pointer">إتمام الطلب</span></Link>
-            <a href="#" className="hover:text-[#ff0080] transition-colors text-muted-foreground">حسابي</a>
+            <Link href="/support"><span className="hover:text-[#ff0080] transition-colors text-muted-foreground cursor-pointer">دعم فني</span></Link>
          </div>
 
          <div className="flex items-center gap-4">
@@ -594,11 +592,122 @@ function Home() {
   );
 }
 
+function SupportPage() {
+  const whatsappNumber = "966500708427";
+  const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+
+  return (
+    <div dir="rtl" className="min-h-screen flex flex-col" style={{background: "linear-gradient(135deg, #0f0c29, #1a1535, #0f0c29)"}}>
+      <TopBar />
+      <Navbar />
+      <main className="flex-1 flex flex-col items-center justify-center py-16 px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="w-full max-w-2xl"
+        >
+          {/* Header */}
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-6" style={{background: "linear-gradient(135deg, rgba(255,0,128,0.2), rgba(121,40,202,0.2))", border: "2px solid rgba(255,0,128,0.3)", boxShadow: "0 0 40px rgba(255,0,128,0.2)"}}>
+              <Phone className="w-9 h-9" style={{color: "#ff0080"}} />
+            </div>
+            <h1 className="text-4xl font-black mb-3" style={{background: "linear-gradient(135deg, #ff0080, #7928ca)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"}}>
+              الدعم الفني
+            </h1>
+            <p className="text-muted-foreground text-lg">فريقنا متاح لمساعدتك على مدار الساعة</p>
+          </div>
+
+          {/* Contact Cards */}
+          <div className="space-y-4 mb-12">
+            {/* WhatsApp Card */}
+            <motion.a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="flex items-center gap-5 p-6 rounded-2xl cursor-pointer group"
+              style={{background: "rgba(18,18,32,0.9)", border: "1px solid rgba(37,211,102,0.25)", backdropFilter: "blur(10px)"}}
+              data-testid="link-whatsapp-support"
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform" style={{background: "rgba(37,211,102,0.15)", boxShadow: "0 0 20px rgba(37,211,102,0.2)"}}>
+                <svg className="w-8 h-8" fill="#25d366" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.508 5.845L.057 23.571a.75.75 0 00.919.921l5.796-1.44A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.628 0 12 0zm0 21.75a9.74 9.74 0 01-4.964-1.358l-.354-.21-3.674.913.942-3.585-.232-.369A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+              </div>
+              <div className="flex-1">
+                <p className="font-bold text-lg text-foreground">واتساب</p>
+                <p className="text-muted-foreground text-sm">تواصل معنا مباشرة عبر واتساب</p>
+              </div>
+              <div className="text-left">
+                <p className="font-black text-xl" style={{color: "#25d366"}}>0500708427</p>
+                <p className="text-xs text-muted-foreground">اضغط للتواصل</p>
+              </div>
+            </motion.a>
+
+            {/* Response time card */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="flex items-center gap-5 p-6 rounded-2xl"
+              style={{background: "rgba(18,18,32,0.9)", border: "1px solid rgba(255,0,128,0.15)", backdropFilter: "blur(10px)"}}
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style={{background: "rgba(255,0,128,0.1)", boxShadow: "0 0 20px rgba(255,0,128,0.15)"}}>
+                <Clock className="w-7 h-7" style={{color: "#ff0080"}} />
+              </div>
+              <div>
+                <p className="font-bold text-lg text-foreground">أوقات الدعم</p>
+                <p className="text-muted-foreground text-sm">متاح 24 ساعة / 7 أيام في الأسبوع</p>
+              </div>
+            </motion.div>
+
+            {/* Activation speed */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="flex items-center gap-5 p-6 rounded-2xl"
+              style={{background: "rgba(18,18,32,0.9)", border: "1px solid rgba(121,40,202,0.2)", backdropFilter: "blur(10px)"}}
+            >
+              <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style={{background: "rgba(121,40,202,0.1)", boxShadow: "0 0 20px rgba(121,40,202,0.15)"}}>
+                <Zap className="w-7 h-7" style={{color: "#7928ca"}} />
+              </div>
+              <div>
+                <p className="font-bold text-lg text-foreground">سرعة الرد</p>
+                <p className="text-muted-foreground text-sm">متوسط وقت الرد أقل من 10 دقائق</p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Big WhatsApp CTA at bottom */}
+          <motion.a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="flex items-center justify-center gap-3 w-full py-5 rounded-2xl font-black text-xl text-white"
+            style={{background: "linear-gradient(135deg, #25d366, #128c5e)", boxShadow: "0 0 30px rgba(37,211,102,0.35)"}}
+            data-testid="button-whatsapp-cta"
+          >
+            <svg className="w-7 h-7" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.508 5.845L.057 23.571a.75.75 0 00.919.921l5.796-1.44A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.628 0 12 0zm0 21.75a9.74 9.74 0 01-4.964-1.358l-.354-.21-3.674.913.942-3.585-.232-.369A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+            تواصل عبر واتساب — 0500708427
+          </motion.a>
+        </motion.div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
       <Switch>
         <Route path="/product" component={ProductDetail} />
+        <Route path="/support" component={SupportPage} />
         <Route path="/" component={Home} />
         <Route component={Home} />
       </Switch>
