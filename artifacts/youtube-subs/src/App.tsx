@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import { 
-  Search, Bell, PlaySquare, Shield, Clock, Zap, Phone, Mail, Send, CheckCircle2, Youtube, ChevronRight
+  Search, PlaySquare, Shield, Clock, Zap, Phone, Mail, Send, CheckCircle2, Youtube, ChevronRight
 } from "lucide-react";
 import { SiVisa, SiMastercard, SiApplepay } from "react-icons/si";
 
@@ -27,16 +27,6 @@ const orderFormSchema = z.object({
 
 type OrderFormValues = z.infer<typeof orderFormSchema>;
 
-function TopBar() {
-  return (
-    <div className="text-white text-xs md:text-sm py-2 px-4 flex items-center justify-between" style={{background: "linear-gradient(90deg, #0f0c29, #302b63)"}}>
-      <div className="container mx-auto flex justify-between items-center px-4 max-w-7xl">
-        <span className="flex-1 text-center">استخدم الكوبون (<span style={{color: "#ff80bf"}}>بريميوم</span>) وأحصل على تخفيضات لجميع الاشتراكات</span>
-        <Bell className="w-4 h-4 ml-2" />
-      </div>
-    </div>
-  );
-}
 
 function Navbar() {
   return (
@@ -131,7 +121,7 @@ function ProductDetail() {
 
   return (
     <div dir="rtl" className="min-h-screen font-sans text-foreground overflow-x-hidden flex flex-col bg-transparent">
-      <TopBar />
+
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 max-w-6xl py-8">
@@ -345,7 +335,7 @@ function Home() {
 
   return (
     <div dir="rtl" className="min-h-screen font-sans text-foreground overflow-x-hidden flex flex-col bg-transparent">
-      <TopBar />
+
       <Navbar />
 
       <main className="flex-1">
@@ -588,7 +578,7 @@ function SupportPage() {
 
   return (
     <div dir="rtl" className="min-h-screen flex flex-col" style={{background: "linear-gradient(135deg, #0f0c29, #1a1535, #0f0c29)"}}>
-      <TopBar />
+
       <Navbar />
       <main className="flex-1 flex flex-col items-center justify-center py-16 px-4">
         <motion.div
@@ -695,7 +685,7 @@ function SupportPage() {
 function PolicyPage({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div dir="rtl" className="min-h-screen font-sans text-foreground overflow-x-hidden flex flex-col bg-transparent">
-      <TopBar />
+
       <Navbar />
       <main className="flex-1 py-12">
         <div className="container mx-auto px-4 max-w-3xl">
