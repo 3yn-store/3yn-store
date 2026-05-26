@@ -268,7 +268,7 @@ function ProductDetail() {
                 <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                   <div className="flex items-center justify-center w-10 h-10 rounded-full border-2 border-primary bg-zinc-900 text-primary shadow-[0_0_10px_rgba(255,0,128,0.5)] shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 font-bold">1</div>
                   <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl" style={{background: "rgba(18,18,32,0.5)", border: "1px solid rgba(255,0,128,0.15)"}}>
-                    <p className="text-foreground font-medium">اطلب المدة التي تريدها — يتوفر على متجرنا إشتراك يوتيوب بريميوم | سنة | 6 أشهر | 3 أشهر | شهر واحد</p>
+                    <p className="text-foreground font-medium">اطلب اشتراكك — يتوفر على متجرنا إشتراك يوتيوب بريميوم لمدة شهر واحد بسعر 4 ر.س فقط</p>
                   </div>
                 </div>
                 <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
