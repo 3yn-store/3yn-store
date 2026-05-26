@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion } from "framer-motion";
 import { 
-  Search, PlaySquare, Shield, Clock, Zap, Phone, Mail, Send, CheckCircle2, Youtube, ChevronRight
+  Search, PlaySquare, Shield, Clock, Zap, Send, CheckCircle2, Youtube, ChevronRight, Phone
 } from "lucide-react";
 import { SiVisa, SiMastercard, SiApplepay } from "react-icons/si";
 
@@ -14,7 +14,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -22,7 +21,6 @@ const orderFormSchema = z.object({
   fullName: z.string().min(2, { message: "الاسم الكامل مطلوب" }),
   email: z.string().email({ message: "البريد الإلكتروني غير صحيح" }),
   phone: z.string().min(8, { message: "رقم الجوال مطلوب" }),
-  plan: z.string({ required_error: "الرجاء اختيار الباقة" }),
 });
 
 type OrderFormValues = z.infer<typeof orderFormSchema>;
@@ -41,7 +39,7 @@ function Navbar() {
            </div>
          </Link>
 
-         <div className="hidden md:flex items-center gap-6 text-sm font-medium">
+         <div className="flex items-center gap-4 md:gap-6 text-sm font-medium">
             <Link href="/"><span className="hover:text-[#ff0080] transition-colors text-muted-foreground cursor-pointer">الرئيسية</span></Link>
             <Link href="/support"><span className="hover:text-[#ff0080] transition-colors text-muted-foreground cursor-pointer">دعم فني</span></Link>
          </div>
@@ -87,8 +85,8 @@ function Footer() {
              <h4 className="text-white font-bold text-lg mb-6 relative inline-block after:content-[''] after:absolute after:-bottom-3 after:right-0 after:w-1/2 after:h-0.5 after:bg-primary pb-1">تواصل معنا</h4>
              <ul className="space-y-5 text-sm mt-4">
                <li>
-                 <a href="https://wa.me/966500708427" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-[#ff0080] transition-colors">
-                   <Phone className="w-5 h-5 text-primary" />
+                 <a href="https://wa.me/966500708427" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-[#25d366] transition-colors">
+                   <svg className="w-5 h-5" fill="#25d366" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.508 5.845L.057 23.571a.75.75 0 00.919.921l5.796-1.44A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.628 0 12 0zm0 21.75a9.74 9.74 0 01-4.964-1.358l-.354-.21-3.674.913.942-3.585-.232-.369A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
                    <span dir="ltr">0500708427</span>
                  </a>
                </li>
@@ -110,13 +108,8 @@ function Footer() {
 }
 
 function ProductDetail() {
-  const { toast } = useToast();
-  
   const handlePay = () => {
-    toast({
-      title: "سيتم تفعيل الدفع قريباً",
-      variant: "default",
-    });
+    window.location.href = "/#order";
   };
 
   return (
@@ -240,7 +233,7 @@ function ProductDetail() {
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  خدمة عملاء 24/7 فورية عبر الايميل
+                  خدمة عملاء 24/7 فورية عبر واتساب
                 </li>
               </ul>
             </CardContent>
@@ -319,15 +312,21 @@ function Home() {
       fullName: "",
       email: "",
       phone: "",
-      plan: "",
     },
   });
 
   function onSubmit(data: OrderFormValues) {
-    console.log(data);
+    const msg = encodeURIComponent(
+      `مرحباً، أرغب في الاشتراك في يوتيوب بريميوم 🎬\n\n` +
+      `الاسم: ${data.fullName}\n` +
+      `الجوال: ${data.phone}\n` +
+      `البريد الإلكتروني: ${data.email}\n` +
+      `الباقة: اشتراك شهر واحد — 4 ر.س`
+    );
+    window.open(`https://wa.me/966500708427?text=${msg}`, "_blank");
     toast({
-      title: "تم استلام طلبك بنجاح!",
-      description: "سنتواصل معك قريباً لتفعيل الاشتراك.",
+      title: "جاري التحويل لواتساب...",
+      description: "سيتم تفعيل اشتراكك بعد تأكيد الطلب.",
       variant: "default",
     });
     form.reset();
@@ -534,26 +533,11 @@ function Home() {
                       )}
                     />
 
-                    <FormField
-                      control={form.control}
-                      name="plan"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-sm font-bold text-foreground">الباقة المطلوبة</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 text-white transition-colors" style={{background: "rgba(10,10,20,0.8)", border: "1px solid rgba(121,40,202,0.3)"}} dir="rtl" data-testid="select-order-plan">
-                                <SelectValue placeholder="اختر الباقة المناسبة" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent dir="rtl" style={{background: "rgba(18,18,32,0.95)", border: "1px solid rgba(255,0,128,0.2)"}}>
-                              <SelectItem value="شهر" className="text-white hover:bg-primary/20 focus:bg-primary/20">اشتراك يوتيوب بريميوم | شهر (4.00 ر.س)</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                    <div className="rounded-xl p-4 flex items-center gap-3" style={{background: "rgba(121,40,202,0.1)", border: "1px solid rgba(121,40,202,0.25)"}}>
+                      <Badge className="bg-primary text-white text-base px-4 py-1.5 font-black shrink-0">4 ر.س</Badge>
+                      <span className="text-foreground font-medium text-sm">اشتراك يوتيوب بريميوم | شهر واحد</span>
+                      <span className="text-zinc-500 line-through text-sm mr-auto">29 ر.س</span>
+                    </div>
 
                     <Button type="submit" className="w-full h-14 text-lg font-bold rounded-xl mt-6 transition-all hover:-translate-y-0.5" style={{boxShadow: "0 0 20px rgba(255,0,128,0.4)"}} data-testid="button-order-submit">
                       <Send className="w-5 h-5 ml-2 rotate-180" />
@@ -800,6 +784,19 @@ function AboutPage() {
   );
 }
 
+const WhatsAppFloat = () => (
+  <a
+    href="https://wa.me/966500708427"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="fixed bottom-6 left-6 z-50 flex items-center justify-center w-14 h-14 rounded-full transition-all hover:scale-110 active:scale-95"
+    style={{background: "linear-gradient(135deg, #25d366, #128c5e)", boxShadow: "0 0 25px rgba(37,211,102,0.5), 0 4px 15px rgba(0,0,0,0.3)"}}
+    aria-label="واتساب"
+  >
+    <svg className="w-7 h-7" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.508 5.845L.057 23.571a.75.75 0 00.919.921l5.796-1.44A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.628 0 12 0zm0 21.75a9.74 9.74 0 01-4.964-1.358l-.354-.21-3.674.913.942-3.585-.232-.369A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+  </a>
+);
+
 export default function App() {
   return (
     <>
@@ -813,6 +810,7 @@ export default function App() {
         <Route path="/" component={Home} />
         <Route component={Home} />
       </Switch>
+      <WhatsAppFloat />
       <Toaster />
     </>
   );
